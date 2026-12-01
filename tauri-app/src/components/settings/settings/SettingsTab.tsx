@@ -81,13 +81,15 @@ function GeneralSection() {
       .finally(() => setAutoStartPending(false));
   };
 
+  const checkboxLabelClass =
+    "flex cursor-pointer items-center gap-[var(--spacingXs)] text-[14px] font-medium text-foreground"; // fe-gate-ignore: one shared class for the three General checkbox labels
   return (
     <SectionCard title="General">
       {/* Three blocks, laid out by the card's own 20 gap rather than a wrapper
           of its own: Figma 2526:6755 puts the checkboxes, the divider and the
           Pixel Shift row 20 apart. */}
       <div className="flex flex-col gap-[var(--spacingS)]">
-        <label className="flex cursor-pointer items-center gap-[var(--spacingXs)] text-[14px] font-medium text-foreground">
+        <label className={checkboxLabelClass}>
             <Checkbox
               checked={startWithWindows}
               disabled={autoStartPending}
@@ -95,7 +97,7 @@ function GeneralSection() {
             />
           Start with windows
         </label>
-        <label className="flex cursor-pointer items-center gap-[var(--spacingXs)] text-[14px] font-medium text-foreground">
+        <label className={checkboxLabelClass}>
           <Checkbox
             checked={startMinimized}
             disabled={!preferencesLoaded}
@@ -105,23 +107,17 @@ function GeneralSection() {
           />
           Start minimized
         </label>
-      </div>
-      <div className="h-px w-full shrink-0 bg-[var(--borderSubtle)]" />
-      <div className="flex items-center justify-between gap-[var(--spacingM)]">
-        <div className="flex flex-col gap-[6px]">
-          <span id="sound-effects-label" className="text-[14px] font-medium text-[var(--textHeading)]">Sound effects</span>
-          <span id="sound-effects-description" className="text-[14px] text-[var(--textParagraph1)]">Play subtle sounds when changing settings. Turn off to silence all effects.</span>
-        </div>
-        <Switch
-          checked={soundEffects}
-          disabled={!preferencesLoaded}
-          aria-labelledby="sound-effects-label"
-          aria-describedby="sound-effects-description"
-          onCheckedChange={(value) => {
-            updatePreferences({ soundEffects: value });
-            if (value) playSound("toggle");
-          }}
-        />
+        {/* Figma 3141:5635: third General checkbox, under Start minimized. */}
+        <label className={checkboxLabelClass}>
+          <Checkbox
+            checked={soundEffects}
+            disabled={!preferencesLoaded}
+            onCheckedChange={(v) =>
+              { updatePreferences({ soundEffects: v === true }); playSound("press"); }
+            }
+          />
+          Sound effects
+        </label>
       </div>
       <div className="h-px w-full shrink-0 bg-[var(--borderSubtle)]" />
       {/* Figma 3041:6524: the row and its settings panel sit 16 apart. */}
