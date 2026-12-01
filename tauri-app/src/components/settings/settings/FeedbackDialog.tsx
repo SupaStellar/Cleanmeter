@@ -207,7 +207,7 @@ export function FeedbackDialog({
                 id="fb-name"
                 className="h-10 [&_input]:h-full [&_input]:min-h-0 [&_input]:py-0"
                 disabled={submitting}
-                placeholder="Ex: Leon Kennedy"
+                placeholder="Ex: Leon S. Kennedy"
                 value={name}
                 onChange={edit(setName)}
               />
@@ -224,7 +224,7 @@ export function FeedbackDialog({
                 maxLength={254}
                 className="h-10 [&_input]:h-full [&_input]:min-h-0 [&_input]:py-0"
                 disabled={submitting}
-                placeholder="you@example.com"
+                placeholder="Ex: ada.wong@example.com"
                 value={email}
                 onChange={edit(setEmail)}
                 onBlur={() => setEmailTouched(true)}

@@ -44,7 +44,7 @@ function SelectContent({
       <SelectPrimitive.Content
         data-slot="select-content"
         className={cn(
-          "relative z-50 min-w-[8rem] overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md",
+          "relative z-50 min-w-[8rem] overflow-hidden rounded-[12px] border border-border bg-[var(--bgSurfaceRaised)] text-popover-foreground shadow-lg",
           position === "popper" &&
             "data-[side=bottom]:translate-y-1 data-[side=top]:-translate-y-1",
           className,
@@ -54,7 +54,8 @@ function SelectContent({
       >
         <SelectPrimitive.Viewport
           className={cn(
-            "p-1",
+            // List and rows match the sensor picker overlay (SensorPickerModal).
+            "flex flex-col gap-[2px] p-2",
             position === "popper" &&
               "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]",
           )}
@@ -75,16 +76,17 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none",
-        "focus:bg-accent focus:text-accent-foreground",
+        "relative flex h-10 w-full shrink-0 cursor-default select-none items-center rounded-[8px] py-2 pl-3 pr-10 outline-none",
+        "text-[14px] font-medium text-[var(--textHeading)]",
+        "data-[highlighted]:bg-[var(--bgSurfaceSunkenSubtle)] data-[state=checked]:bg-[var(--bgSurfaceSunkenSubtle)]",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         className,
       )}
       {...props}
     >
-      <span className="absolute right-2 flex size-3.5 items-center justify-center">
+      <span className="absolute right-3 flex size-5 items-center justify-center text-[var(--iconBolderActive)]">
         <SelectPrimitive.ItemIndicator>
-          <Check className="size-4" />
+          <Check className="size-5" />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

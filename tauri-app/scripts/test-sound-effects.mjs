@@ -116,7 +116,7 @@ try {
     }
   }
   await silent("tab navigation", () => tab("Settings"));
-  const sound = page.getByRole("switch", { name: "Sound effects", exact: true });
+  const sound = page.getByRole("checkbox", { name: "Sound effects", exact: true });
   assert.equal(await sound.getAttribute("aria-checked"), "true");
   await audible("Pixel Shift toggle", () => page.getByRole("switch", { name: "Pixel Shift", exact: true }).click());
   const beforeRapid = await count();

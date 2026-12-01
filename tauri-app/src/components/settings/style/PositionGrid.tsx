@@ -53,11 +53,11 @@ export function PositionGrid() {
     <CollapsibleCard title="Position">
       <div className="flex w-full flex-col">
         <div className="flex items-center gap-3">
-          <div
-            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--bgSurfaceRaised)] text-foreground"
-            style={{ boxShadow: "inset 0 0 0 1px var(--borderBold)" }}
-          >
-            <DragPanIcon className="size-5" />
+          {/* Same 40px circle + 20px glyph as the Pixel Shift row, in px: the
+              rem size-10/size-5 rendered 35/17.5 and put the glyph on a half
+              pixel, so it looked off-centre. */}
+          <div className="flex size-[40px] shrink-0 items-center justify-center rounded-[var(--cornerRound)] border border-[var(--borderBold)] bg-[var(--bgSurfaceRaised)] text-foreground">
+            <DragPanIcon className="size-[20px]" />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             <span className="text-[14px] font-medium leading-none text-foreground">
