@@ -1,7 +1,7 @@
 import { settingsActions } from "@/lib/settings-actions";
 import { useRef } from "react";
 import type { Hardware, Sensor } from "@/lib/types";
-import { SensorType } from "@/lib/types";
+import { DEFAULT_SETTINGS, SensorType } from "@/lib/types";
 import { listGpus, sensorsOnGpu } from "@/lib/gpu";
 import { useSettingsStore } from "@/stores/settings-store";
 import {
@@ -80,12 +80,16 @@ export function GpuSection({ sensors, hardwares }: Props) {
       updateSensor("totalVramUsed", { isEnabled: false });
     } else {
       const prev = prevState.current;
-      updateSensor("gpuUsage", { isEnabled: prev ? prev.gpuUsage : true });
-      updateSensor("gpuTemp", { isEnabled: prev ? prev.gpuTemp : true });
-      updateSensor("gpuConsumption", { isEnabled: prev ? prev.gpuConsumption : true });
-      updateSensor("gpuClock", { isEnabled: prev ? prev.gpuClock : false });
-      updateSensor("vramUsage", { isEnabled: prev ? prev.vramUsage : true });
-      updateSensor("totalVramUsed", { isEnabled: prev ? prev.vramUsage : true });
+      // Nothing stored (the card was off at launch): fall back to the shipped
+      // defaults, same as the FPS card.
+      const defaults = DEFAULT_SETTINGS.sensors;
+      const vram = prev ? prev.vramUsage : defaults.vramUsage.isEnabled;
+      updateSensor("gpuUsage", { isEnabled: prev ? prev.gpuUsage : defaults.gpuUsage.isEnabled });
+      updateSensor("gpuTemp", { isEnabled: prev ? prev.gpuTemp : defaults.gpuTemp.isEnabled });
+      updateSensor("gpuConsumption", { isEnabled: prev ? prev.gpuConsumption : defaults.gpuConsumption.isEnabled });
+      updateSensor("gpuClock", { isEnabled: prev ? prev.gpuClock : defaults.gpuClock.isEnabled });
+      updateSensor("vramUsage", { isEnabled: vram });
+      updateSensor("totalVramUsed", { isEnabled: vram });
     }
   };
 
