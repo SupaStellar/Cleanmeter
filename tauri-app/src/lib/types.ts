@@ -231,16 +231,17 @@ export const DEFAULT_SETTINGS: OverlaySettings = {
   themeMode: "system",
   temperatureUnit: "C",
   isHorizontal: true,
-  useCustomPosition: true,
-  positionIndex: 4,
+  useCustomPosition: false,
+  // Top center in the Position card's preset grid (see PositionGrid PRESETS).
+  positionIndex: 1,
   selectedDisplayIndex: 0,
   progressType: "circular",
   graphType: "ring",
   positionX: 0,
   positionY: 0,
   // Opacity now drives the pill background alpha (not whole-widget opacity).
-  // 0.3 = the Figma translucent-pill default; 1.0 (slider max) = solid pills.
-  opacity: 0.3,
+  // 0.55 = the middle of the 0.1–1.0 slider; 1.0 (slider max) = solid pills.
+  opacity: 0.55,
   // Legacy: pill alpha is now driven by `opacity` above. Kept on the settings
   // shape (shared with the Rust struct) but no longer read by the UI.
   pillOpacity: 0.3,
@@ -260,7 +261,7 @@ export const DEFAULT_SETTINGS: OverlaySettings = {
   overlayShortcut: OVERLAY_SHORTCUT_DEFAULT,
   sensors: {
     framerate: { isEnabled: true, customReadingId: "", targetAppName: "" },
-    frametime: { isEnabled: true, customReadingId: "" },
+    frametime: { isEnabled: false, customReadingId: "" },
     // Off by default. These are new readings, and an upgrade that silently
     // adds two numbers to an overlay someone has already positioned and sized
     // is a change they did not ask for. The Figma settings card shows both
@@ -269,17 +270,17 @@ export const DEFAULT_SETTINGS: OverlaySettings = {
     zeroPointOnePercentLow: { isEnabled: false, customReadingId: "" },
     cpuTemp: { isEnabled: true, customReadingId: "", boundaries: { low: 60, medium: 80, high: 90 } },
     cpuUsage: { isEnabled: true, customReadingId: "", boundaries: { low: 60, medium: 80, high: 90 } },
-    cpuConsumption: { isEnabled: true, customReadingId: "" },
+    cpuConsumption: { isEnabled: false, customReadingId: "" },
     cpuClock: { isEnabled: false, customReadingId: "" },
     gpuTemp: { isEnabled: true, customReadingId: "", boundaries: { low: 60, medium: 80, high: 90 } },
     gpuUsage: { isEnabled: true, customReadingId: "", boundaries: { low: 60, medium: 80, high: 90 } },
     vramUsage: { isEnabled: true, customReadingId: "", boundaries: { low: 60, medium: 80, high: 90 } },
-    gpuConsumption: { isEnabled: true, customReadingId: "" },
+    gpuConsumption: { isEnabled: false, customReadingId: "" },
     gpuClock: { isEnabled: false, customReadingId: "" },
     totalVramUsed: { isEnabled: true, customReadingId: "" },
     ramUsage: { isEnabled: true, customReadingId: "", boundaries: { low: 60, medium: 80, high: 90 } },
-    upRate: { isEnabled: true, customReadingId: "" },
-    downRate: { isEnabled: true, customReadingId: "" },
+    upRate: { isEnabled: false, customReadingId: "" },
+    downRate: { isEnabled: false, customReadingId: "" },
   },
 };
 

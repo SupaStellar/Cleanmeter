@@ -1,7 +1,7 @@
 import { settingsActions } from "@/lib/settings-actions";
 import { useRef } from "react";
 import type { Hardware, Sensor } from "@/lib/types";
-import { HardwareType, SensorType } from "@/lib/types";
+import { DEFAULT_SETTINGS, HardwareType, SensorType } from "@/lib/types";
 import { cpuClockOptions } from "@/lib/utils";
 import { useSettingsStore } from "@/stores/settings-store";
 import { InfoIcon } from "../settings/icons";
@@ -69,10 +69,13 @@ export function CpuSection({ sensors, hardwares }: Props) {
       updateSensor("cpuClock", { isEnabled: false });
     } else {
       const prev = prevState.current;
-      updateSensor("cpuUsage", { isEnabled: prev ? prev.cpuUsage : true });
-      updateSensor("cpuTemp", { isEnabled: prev ? prev.cpuTemp : true });
-      updateSensor("cpuConsumption", { isEnabled: prev ? prev.cpuConsumption : true });
-      updateSensor("cpuClock", { isEnabled: prev ? prev.cpuClock : false });
+      // Nothing stored (the card was off at launch): fall back to the shipped
+      // defaults, same as the FPS card.
+      const defaults = DEFAULT_SETTINGS.sensors;
+      updateSensor("cpuUsage", { isEnabled: prev ? prev.cpuUsage : defaults.cpuUsage.isEnabled });
+      updateSensor("cpuTemp", { isEnabled: prev ? prev.cpuTemp : defaults.cpuTemp.isEnabled });
+      updateSensor("cpuConsumption", { isEnabled: prev ? prev.cpuConsumption : defaults.cpuConsumption.isEnabled });
+      updateSensor("cpuClock", { isEnabled: prev ? prev.cpuClock : defaults.cpuClock.isEnabled });
     }
   };
 

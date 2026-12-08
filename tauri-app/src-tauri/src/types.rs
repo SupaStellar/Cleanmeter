@@ -291,26 +291,28 @@ pub struct SensorsConfig {
     pub down_rate: SensorConfig,
 }
 
+// Fresh-install sensor defaults. Mirrors DEFAULT_SETTINGS.sensors in types.ts,
+// which the Help tab's reset applies, so both paths land on the same overlay.
 impl Default for SensorsConfig {
     fn default() -> Self {
         SensorsConfig {
             framerate: FramerateSensorConfig::default(),
-            frametime: SensorConfig::default(),
+            frametime: sensor_config_disabled(),
             one_percent_low: sensor_config_disabled(),
             zero_point_one_percent_low: sensor_config_disabled(),
             cpu_temp: GraphSensorConfig::default(),
             cpu_usage: GraphSensorConfig::default(),
-            cpu_consumption: SensorConfig::default(),
+            cpu_consumption: sensor_config_disabled(),
             cpu_clock: sensor_config_disabled(),
             gpu_temp: GraphSensorConfig::default(),
             gpu_usage: GraphSensorConfig::default(),
             vram_usage: GraphSensorConfig::default(),
-            gpu_consumption: SensorConfig::default(),
+            gpu_consumption: sensor_config_disabled(),
             gpu_clock: sensor_config_disabled(),
             total_vram_used: SensorConfig::default(),
             ram_usage: GraphSensorConfig::default(),
-            up_rate: SensorConfig::default(),
-            down_rate: SensorConfig::default(),
+            up_rate: sensor_config_disabled(),
+            down_rate: sensor_config_disabled(),
         }
     }
 }
@@ -433,14 +435,16 @@ impl Default for OverlaySettings {
             theme_mode: "system".to_string(),
             temperature_unit: "C".to_string(),
             is_horizontal: true,
-            use_custom_position: true,
-            position_index: 0,
+            use_custom_position: false,
+            // Top center preset. Mirrors DEFAULT_SETTINGS in types.ts.
+            position_index: 1,
             selected_display_index: 0,
             progress_type: ProgressType::Circular,
             graph_type: "ring".to_string(),
             position_x: 0,
             position_y: 0,
-            opacity: 1.0,
+            // Middle of the 0.1-1.0 opacity slider. Mirrors DEFAULT_SETTINGS.
+            opacity: 0.55,
             pill_opacity: 0.3,
             font_size_value: 18.0,
             font_size_label: 12.0,
